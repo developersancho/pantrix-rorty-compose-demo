@@ -27,7 +27,7 @@ import com.pantrix.demo.rorty.compose.ui.shared.SectionHeader
  * Real crashes, captured by the SDK and reported on the **next** launch — so after tapping one,
  * reopen the app before looking in the dashboard.
  *
- * The same nine triggers as the Views demo, deliberately: two Android apps built completely
+ * The same ten triggers as the Views demo, deliberately: two Android apps built completely
  * differently should produce the same crash records, and any difference between them is a finding.
  * The iOS demos' set differs on purpose — iOS can raise signals directly (SIGABRT, SIGBUS, SIGILL);
  * on Android the interesting cases are the JVM ones plus ANR and a native signal.
@@ -99,6 +99,11 @@ fun CrashLabScreen() {
             subtitle = "A native signal — read from the system tombstone on API 31+",
             name = "crash_native_sigsegv",
         ) { Process.sendSignal(Process.myPid(), SIGSEGV) }
+        ActionRow(
+            title = "SIGSEGV in the app's own library",
+            subtitle = "A null write in libcrashlab.so — symbolicated once its .so is uploaded",
+            name = "crash_native_own_library",
+        ) { NativeCrash.crash() }
 
         SectionHeader("ANR")
 

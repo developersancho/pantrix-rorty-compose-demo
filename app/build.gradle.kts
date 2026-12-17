@@ -131,6 +131,14 @@ android {
         }
     }
 
+    // Crash Lab's native library (src/main/cpp): a crash in the app's own .so, for native crash
+    // symbolication. The Pantrix plugin uploads its unstripped copy from merge<Variant>NativeLibs.
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
