@@ -128,7 +128,10 @@ class LabViewModel(
             // ── diagnostics ──────────────────────────────────────────────────
             LabContract.Intent.HandledException -> {
                 runCatching { error("Lab: a deliberately handled failure") }
-                    .onFailure { Pantrix.trackException(it, mapOf("screen" to "LabPage")) }
+                    .onFailure {
+                        // Sent under the event's `attributes`: string, number and boolean values.
+                        Pantrix.trackException(it, mapOf("screen" to "LabPage", "attempt" to 1, "recoverable" to true))
+                    }
                 report("trackException(…) — the app keeps running")
             }
 

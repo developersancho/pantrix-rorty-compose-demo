@@ -2,6 +2,7 @@ package com.pantrix.demo.rorty.compose.ui.lab
 
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,10 +27,10 @@ import com.pantrix.demo.rorty.compose.ui.shared.SectionHeader
  * Real crashes, captured by the SDK and reported on the **next** launch — so after tapping one,
  * reopen the app before looking in the dashboard.
  *
- * The same seven triggers as the Views demo, deliberately: two Android apps built completely
+ * The same nine triggers as the Views demo, deliberately: two Android apps built completely
  * differently should produce the same crash records, and any difference between them is a finding.
  * The iOS demos' set differs on purpose — iOS can raise signals directly (SIGABRT, SIGBUS, SIGILL);
- * on Android the interesting cases are the JVM ones plus ANR.
+ * on Android the interesting cases are the JVM ones plus ANR and a native signal.
  *
  * No view model. A crash is not an intent to reduce over — routing it through a reducer would put
  * frames between the tap and the throw for no benefit, and on a minified build those frames are what
@@ -57,6 +58,11 @@ fun CrashLabScreen() {
             subtitle = "Exercises a deeper stack",
             name = "crash_deep_stack",
         ) { crashDeepA() }
+        ActionRow(
+            title = "A stack deeper than 64 frames",
+            subtitle = "The SDK keeps the top 32 and bottom 32",
+            name = "crash_over_64_frames",
+        ) { pingA(0) }
         ActionRow(
             title = "Crash on a background thread",
             subtitle = "An uncaught throwable off the main thread",
@@ -86,6 +92,13 @@ fun CrashLabScreen() {
             val hog = mutableListOf<ByteArray>()
             while (true) hog += ByteArray(16 * 1024 * 1024)
         }
+
+        SectionHeader("Native")
+        ActionRow(
+            title = "SIGSEGV",
+            subtitle = "A native signal — read from the system tombstone on API 31+",
+            name = "crash_native_sigsegv",
+        ) { Process.sendSignal(Process.myPid(), SIGSEGV) }
 
         SectionHeader("ANR")
 
@@ -131,6 +144,10 @@ fun CrashLabScreen() {
 private const val MIN_BLOCK_SECONDS = 3f
 private const val DEFAULT_BLOCK_SECONDS = 12f
 private const val MAX_BLOCK_SECONDS = 20f
+private const val DEEP_STACK_DEPTH = 100
+
+/** `android.os.Process` names SIGQUIT, SIGKILL and SIGUSR1 but not SIGSEGV. */
+private const val SIGSEGV = 11
 
 // Named, non-inlined frames so the dashboard has something recognisable to show — and, in a minified
 // build, something that is only recognisable when the mapping was uploaded.
@@ -139,3 +156,10 @@ private fun crashDeepB(): Nothing = crashDeepC()
 private fun crashDeepC(): Nothing = throw IllegalStateException("CrashLab: three frames deep")
 
 private fun recurse(depth: Int): Int = recurse(depth + 1) + 1
+
+// Two functions calling each other: unlike `recurse`, no two consecutive frames are equal, so the repeat
+// rule cannot collapse them and the 64-frame cap is what trims the stack.
+private fun pingA(depth: Int): Int =
+    if (depth >= DEEP_STACK_DEPTH) error("CrashLab: $DEEP_STACK_DEPTH frames deep") else pingB(depth + 1) + 1
+
+private fun pingB(depth: Int): Int = pingA(depth + 1) + 1
