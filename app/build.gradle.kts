@@ -110,7 +110,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             resValue("string", "app_name", "RTCompose Dev")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_5vte6pp4azh8prryawqthztp10momyg1zf00\"")
+            buildConfigField("String", "PANTRIX_TOKEN", "\"px_pzrvazet2jp8ncer2k6gflphyfao7e1ugqeh\"")
         }
 
         create("qaTest") {
@@ -127,6 +127,8 @@ android {
             // variant the published AARs resolved to, so qaTest behaviour is unchanged.
             matchingFallbacks += "release"
             resValue("string", "app_name", "RTCompose Test")
+            // initWith(release) copies release's buildConfigFields too, production URL included.
+            buildConfigField("String", "PANTRIX_URL", "\"http://10.0.2.2:8099\"")
             buildConfigField("String", "PANTRIX_TOKEN", "\"px_aqclf33jr3z4aowboyljrhp0h1mc9n964a7e\"")
         }
     }
