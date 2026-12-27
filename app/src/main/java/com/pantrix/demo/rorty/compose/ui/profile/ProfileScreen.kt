@@ -137,7 +137,7 @@ private fun PropertiesCard(state: ProfileContract.State, viewModel: ProfileViewM
                     IconButton(
                         onClick = trackedClick(
                             name = "profile_unset_property",
-                            metadata = mapOf("key" to key),
+                            attributes = mapOf("key" to key),
                         ) { viewModel.onIntent(ProfileContract.Intent.UnsetProperty(key)) },
                     ) { Icon(Icons.Filled.Close, contentDescription = "Remove $key") }
                 }
@@ -183,7 +183,7 @@ private fun CustomDeviceIdCard(state: ProfileContract.State, viewModel: ProfileV
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
-            text = "Read back with getCdId() — the one identity call that returns a value. " +
+            text = "Read back with getCustomDeviceId() — the one identity call that returns a value. " +
                 "It is a device id, so clearUser() does not touch it.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.outline,
@@ -219,7 +219,7 @@ private fun ThemeCard(state: ProfileContract.State, viewModel: ProfileViewModel)
                     selected = state.themeMode == mode,
                     onClick = trackedClick(
                         name = "profile_theme_chip",
-                        metadata = mapOf("mode" to mode.name.lowercase()),
+                        attributes = mapOf("mode" to mode.name.lowercase()),
                     ) { viewModel.onIntent(ProfileContract.Intent.ThemeSelected(mode)) },
                     label = { Text(mode.label) },
                 )

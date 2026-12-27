@@ -85,7 +85,7 @@ fun EpisodeDetailScreen(
  * three it is, so a retry that works on one cannot be missing on another.
  *
  * No `TrackScreen` here either: these are Navigation 3 destinations, already reported by
- * `PantrixScreenNavTracking`.
+ * `TrackScreens`.
  */
 @Composable
 private fun <T> DetailScaffold(
@@ -169,7 +169,7 @@ private fun <T> LinkedButton(label: String, count: Int, viewModel: DetailViewMod
         enabled = count > 0,
         onClick = trackedClick(
             name = "detail_linked_button",
-            metadata = mapOf("label" to label, "count" to count),
+            attributes = mapOf("label" to label, "count" to count),
         ) { viewModel.onIntent(DetailContract.Intent.OpenLinked) },
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
     ) {

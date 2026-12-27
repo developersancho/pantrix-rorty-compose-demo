@@ -34,7 +34,7 @@ import com.pantrix.demo.rorty.compose.core.mvi.PagedListState
  * **rows** — that is where `trackClicks` carries per-item metadata, which is the part that genuinely
  * differs.
  *
- * NOT `TrackScreen`: every caller is a Navigation 3 destination, and `PantrixScreenNavTracking`
+ * NOT `TrackScreen`: every caller is a Navigation 3 destination, and `TrackScreens`
  * already reported it next to the `NavDisplay`. Adding one here would double-count every screen.
  */
 @Composable

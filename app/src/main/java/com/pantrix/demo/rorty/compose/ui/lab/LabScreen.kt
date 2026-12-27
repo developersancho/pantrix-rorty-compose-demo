@@ -33,7 +33,6 @@ fun LabScreen(
     val snackbar = remember { SnackbarHostState() }
     val activity = LocalContext.current as? Activity
 
-    LaunchedEffect(Unit) { viewModel.onIntent(LabContract.Intent.Appear) }
     LaunchedEffect(viewModel) {
         viewModel.effect.collect { effect ->
             when (effect) {
@@ -65,8 +64,7 @@ fun LabScreen(
 
             SectionHeader("HTTP — three ways in")
             Text(
-                text = "Body capture is currently ${if (state.httpBodyTracking) "ON" else "OFF"} " +
-                    "(Pantrix.isHttpBodyTrackingEnabled() — remote config decides, not this app).",
+                text = "Bodies are recorded as trackHttpBody says; the console's SDK Config can change that.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.outline,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
