@@ -159,6 +159,7 @@ app's `proguard-rules.pro` contains no keep rules at all. Measured, not assumed:
 ```
 
 Needs a Pantrix TEST backend on `http://localhost:8099`, reachable from the emulator at `10.0.2.2:8099`.
+On Android 17 and later the app asks for the local network at its first start; allow it, or the events stay on the device.
 A physical device needs the Mac's LAN IP in `PANTRIX_URL` instead.
 
 Note the two URLs are deliberately different: the Gradle plugin uploads the mapping from the **build

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- This variant talks to the backend on your computer (10.0.2.2), and Android 17 asks the user before an app
+         reaches the local network. Release talks to a server on the internet and does not declare it.
+         MainActivity asks for it: see LocalNetwork.kt. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+</manifest>
