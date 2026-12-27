@@ -52,8 +52,8 @@ android {
         applicationId = "com.pantrix.demo.rorty.compose"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.2.0"
+        versionCode = 2
+        versionName = "1.2.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The emulator reaches the host's loopback at 10.0.2.2 (a real device needs the Mac's LAN IP).
         // Every variant points at the local TEST backend today; only the release arm changes when a
