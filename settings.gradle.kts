@@ -10,17 +10,16 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
         // Local Pantrix build (`./gradlew publishFusedMavenLocal …` in pantrix-sdk-android): checked
-        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to GitHub.
+        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to the address below.
         mavenLocal {
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
-        // Pantrix SDK + its Gradle plugin. A raw-content Maven repo on the distribution repo's
-        // `maven-repo` branch. It has to be in BOTH blocks: the plugin resolves through
+        // Pantrix SDK + its Gradle plugin. It has to be in BOTH blocks: the plugin resolves through
         // `pluginManagement` and the libraries through `dependencyResolutionManagement`, so
         // declaring it in one place leaves the other half unresolvable.
         maven {
-            url = uri("https://raw.githubusercontent.com/developersancho/pantrix-sdk-android-aar/maven-repo/")
-            // Not decoration: without the filter Gradle asks raw.githubusercontent.com for EVERY
+            url = uri("https://maven.pantrixapp.com")
+            // Not decoration: without the filter Gradle asks this address for EVERY
             // dependency before falling through to Central.
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
@@ -35,13 +34,13 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         // Local Pantrix build (`./gradlew publishFusedMavenLocal …` in pantrix-sdk-android): checked
-        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to GitHub.
+        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to the address below.
         mavenLocal {
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
         // The other half — see the comment in `pluginManagement` above.
         maven {
-            url = uri("https://raw.githubusercontent.com/developersancho/pantrix-sdk-android-aar/maven-repo/")
+            url = uri("https://maven.pantrixapp.com")
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
     }
