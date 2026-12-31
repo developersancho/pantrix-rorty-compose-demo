@@ -1,7 +1,7 @@
 # Pantrix Rorty — Compose demo
 
 A from-scratch **Jetpack Compose / Navigation 3 / MVI** sample app that integrates the published
-[Pantrix Android SDK](https://github.com/developersancho/pantrix-sdk-android-aar) (`1.0.0-beta.7`) and
+[Pantrix Android SDK](https://github.com/develappsancho/pantrix-sdk-android-package) (`1.0.1`) and
 exercises every SDK surface, using the
 [Rick & Morty REST API](https://rickandmortyapi.com/documentation#rest) as its data source.
 
@@ -41,14 +41,14 @@ exactly what lets it sit on 2.4.10 at all.
 
 `settings.gradle.kts` needs it in `pluginManagement` (for the Gradle plugin) **and** in
 `dependencyResolutionManagement` (for the libraries). The `content { includeGroupByRegex(...) }` filter
-is not decoration: without it Gradle asks raw.githubusercontent.com about every dependency in the build.
+is not decoration: without it Gradle asks that address about every dependency in the build.
 
 ## 2. Dependencies
 
 ```kotlin
 implementation(libs.pantrix.sdk)                  // core — required
 implementation(libs.pantrix.compose)              // trackClick(s) / trackedClick / TrackScroll / TrackInteractions
-implementation(libs.pantrix.compose.navigation3)  // PantrixScreenNavTracking
+implementation(libs.pantrix.compose.navigation3)  // TrackScreens
 implementation(libs.pantrix.ktor)                 // install(PantrixKtor)
 
 debugImplementation(libs.pantrix.inspector)       // + feedback, widget
@@ -87,14 +87,14 @@ the gitignored `local.properties` and never reaches the APK.
 
 ```kotlin
 val backStack = rememberNavBackStack(CharactersPage)
-PantrixScreenNavTracking(backStack)
+TrackScreens(backStack)
 NavDisplay(backStack = backStack, /* … */)
 ```
 
 Navigation 3 has no `NavController` and no graph — the back stack is a list the app owns — so tracking it
 is an observing composable rather than a listener registration.
 
-**Do not also call `TrackScreen(...)` inside an entry.** `PantrixScreenNavTracking` already emits a
+**Do not also call `TrackScreen(...)` inside an entry.** `TrackScreens` already emits a
 `screen_view` *and* updates the SDK's current screen, which is what attributes every later click, HTTP
 call and crash. A second call double-counts.
 
@@ -159,6 +159,7 @@ app's `proguard-rules.pro` contains no keep rules at all. Measured, not assumed:
 ```
 
 Needs a Pantrix TEST backend on `http://localhost:8099`, reachable from the emulator at `10.0.2.2:8099`.
+On Android 17 and later the app asks for the local network at its first start; allow it, or the events stay on the device.
 A physical device needs the Mac's LAN IP in `PANTRIX_URL` instead.
 
 Note the two URLs are deliberately different: the Gradle plugin uploads the mapping from the **build
@@ -235,7 +236,7 @@ debug and qaTest looked healthy.
 Two fixes came out of it. In the app, SQLCipher now ships on **qaTest as well as release**, because a
 storage mode only release uses is a storage mode nobody tests. In the SDK, changing `storageEncryption` on
 an install that already has data left the database permanently unopenable — and the SDK retried opening
-it roughly every 400ms, forever. Both shipped in **`1.0.0-beta.7`**, which is what this app pins: the
+it roughly every 400ms, forever. Both shipped in `1.0.0-beta.7`, so `1.0.0` has them: the
 mismatched file is now discarded so the install keeps reporting, and three consecutive failures stop the
 retry.
 
@@ -273,7 +274,7 @@ restated alongside it.
 
 ### Re-pushing an equal NavKey emits no `screen_view`
 
-`PantrixScreenNavTracking` keys its effect on the top NavKey, and NavKeys are data classes. Pushing
+`TrackScreens` keys its effect on the top NavKey, and NavKeys are data classes. Pushing
 `CharacterDetailPage(1)` on top of `CharacterDetailPage(1)` produced a `ui_click` and no `screen_view` —
 and its matching pop was silent too. It is self-consistent rather than wrong (the screen name never
 changed, so nothing is mis-attributed; a screen visited twice counts once) and only bites a destination

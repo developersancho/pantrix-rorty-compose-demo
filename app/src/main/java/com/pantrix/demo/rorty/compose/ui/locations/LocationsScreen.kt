@@ -45,7 +45,7 @@ fun LocationsScreen(
             leading = { Icon(Icons.Filled.LocationOn, contentDescription = null) },
             modifier = Modifier.trackClicks(
                 name = "location_row",
-                metadata = mapOf("id" to location.id, "residents" to location.residentIds.size),
+                attributes = mapOf("id" to location.id, "residents" to location.residentIds.size),
                 onLongClick = {
                     viewModel.onIntent(LocationsContract.Intent.Selected(location, via = "long_press"))
                 },

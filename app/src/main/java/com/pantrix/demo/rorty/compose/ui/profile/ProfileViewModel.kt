@@ -8,7 +8,7 @@ import com.pantrix.demo.rorty.compose.core.mvi.MviViewModel
  * The whole identity surface, one control each.
  *
  * Identity is the one part of the SDK that is **write-mostly**: `setUser`, `setUserProperty`,
- * `setUserProperties`, `unsetUserProperty` and `clearUser` all go one way, and only `getCdId` reads
+ * `setUserProperties`, `removeUserProperty` and `clearUser` all go one way, and only `getCustomDeviceId` reads
  * back. That asymmetry is the thing to understand, so this screen deliberately does not pretend
  * otherwise — everything except the custom device id is echoed from what this session set.
  */
@@ -22,7 +22,7 @@ class ProfileViewModel(
     override fun onHandleIntent(intent: ProfileContract.Intent) {
         when (intent) {
             ProfileContract.Intent.Appear -> setState {
-                copy(themeMode = themeController.mode.value, cdId = Pantrix.getCdId()?.ifBlank { null })
+                copy(themeMode = themeController.mode.value, cdId = Pantrix.getCustomDeviceId()?.ifBlank { null })
             }
 
             // ── identity ─────────────────────────────────────────────────────
@@ -87,11 +87,11 @@ class ProfileViewModel(
             }
 
             is ProfileContract.Intent.UnsetProperty -> {
-                Pantrix.unsetUserProperty(intent.key)
+                Pantrix.removeUserProperty(intent.key)
                 setState {
                     copy(
                         properties = properties - intent.key,
-                        lastAction = "unsetUserProperty(\"${intent.key}\")",
+                        lastAction = "removeUserProperty(\"${intent.key}\")",
                     )
                 }
                 announce("Removed ${intent.key}")
@@ -105,17 +105,17 @@ class ProfileViewModel(
                 if (cdId.isEmpty()) return
                 // A DEVICE id, not a user id: it survives `clearUser()` and is meant for correlating
                 // this install with an id the host already has (a CRM row, a support ticket).
-                Pantrix.setCdId(cdId)
-                setState { copy(cdId = Pantrix.getCdId(), cdIdInput = "", lastAction = "setCdId(\"$cdId\")") }
+                Pantrix.setCustomDeviceId(cdId)
+                setState { copy(cdId = Pantrix.getCustomDeviceId(), cdIdInput = "", lastAction = "setCustomDeviceId(\"$cdId\")") }
                 announce("Custom device id set")
             }
 
             ProfileContract.Intent.ReadCdId -> {
                 // The only getter on the whole identity surface, so it is worth its own button: this
                 // value is read back OUT of the SDK, unlike everything else on this screen.
-                val current = Pantrix.getCdId()
-                setState { copy(cdId = current?.ifBlank { null }, lastAction = "getCdId()") }
-                announce(current?.ifBlank { null }?.let { "getCdId() → $it" } ?: "getCdId() → not set")
+                val current = Pantrix.getCustomDeviceId()
+                setState { copy(cdId = current?.ifBlank { null }, lastAction = "getCustomDeviceId()") }
+                announce(current?.ifBlank { null }?.let { "getCustomDeviceId() → $it" } ?: "getCustomDeviceId() → not set")
             }
 
             // ── theme ────────────────────────────────────────────────────────

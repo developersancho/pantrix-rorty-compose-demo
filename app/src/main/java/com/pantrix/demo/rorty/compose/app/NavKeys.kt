@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
 /**
  * Every destination in the app, as a `NavKey`.
  *
- * **The class name IS the screen name.** `PantrixScreenNavTracking` reports `key::class.simpleName`
+ * **The class name IS the screen name.** `TrackScreens` reports `key::class.simpleName`
  * and reads nothing else — so `CharacterDetailPage(id = 42)` is reported as `"CharacterDetailPage"`
  * and the id never leaves the device. That is the SDK's design, not a limitation to work around:
  * arguments are exactly the part of a route most likely to be personal.

@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pantrix.demo.rorty.compose.app.RortyNavDisplay
 import com.pantrix.demo.rorty.compose.app.ThemeController
 import com.pantrix.demo.rorty.compose.app.ThemeMode
+import com.pantrix.demo.rorty.compose.app.askForLocalNetwork
 import com.pantrix.demo.rorty.compose.ui.theme.PantrixRortyTheme
 import org.koin.compose.koinInject
 
@@ -23,6 +24,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) askForLocalNetwork()
         setContent {
             // The theme lives above the navigation because the Profile screen writes it and the whole
             // app reads it — a view model scoped to that tab would be gone the moment you left it.

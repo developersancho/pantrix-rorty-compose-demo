@@ -43,7 +43,7 @@ fun EpisodesScreen(
             leading = { Icon(Icons.Filled.Tv, contentDescription = null) },
             modifier = Modifier.trackClicks(
                 name = "episode_row",
-                metadata = mapOf("id" to episode.id, "code" to episode.code),
+                attributes = mapOf("id" to episode.id, "code" to episode.code),
                 onLongClick = {
                     viewModel.onIntent(EpisodesContract.Intent.Selected(episode, via = "long_press"))
                 },

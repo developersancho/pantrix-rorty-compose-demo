@@ -122,7 +122,7 @@ private fun <T> CrossListScaffold(
                     Box(
                         modifier = Modifier.trackClicks(
                             name = "cross_list_row",
-                            metadata = mapOf("list" to scrollTrackingName, "id" to id(item)),
+                            attributes = mapOf("list" to scrollTrackingName, "id" to id(item)),
                         ) { viewModel.onIntent(IdListContract.Intent.Selected(id(item))) },
                     ) { row(item) }
                     HorizontalDivider(modifier = Modifier.padding(start = 76.dp))

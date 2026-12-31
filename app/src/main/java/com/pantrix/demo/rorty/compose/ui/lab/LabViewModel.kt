@@ -1,9 +1,8 @@
 package com.pantrix.demo.rorty.compose.ui.lab
 
-import android.os.SystemClock
 import androidx.lifecycle.viewModelScope
 import com.pantrix.api.Pantrix
-import com.pantrix.core.processors.event.data.interaction.InteractionType
+import com.pantrix.api.InteractionType
 import com.pantrix.demo.rorty.compose.app.BuildVariant
 import com.pantrix.demo.rorty.compose.core.mvi.MviViewModel
 import com.pantrix.demo.rorty.compose.domain.usecase.GetCharacterUseCase
@@ -44,13 +43,6 @@ class LabViewModel(
 
     override fun onHandleIntent(intent: LabContract.Intent) {
         when (intent) {
-            LabContract.Intent.Appear -> setState {
-                // Not a local flag: remote config can turn body capture off, and this is how an app
-                // asks what the SDK actually decided. `pantrix-ktor` reads the same thing to avoid
-                // buffering a response the SDK would only drop.
-                copy(httpBodyTracking = Pantrix.isHttpBodyTrackingEnabled())
-            }
-
             // ── events ───────────────────────────────────────────────────────
             LabContract.Intent.TrackCustomEvent -> {
                 Pantrix.trackEvent(
@@ -72,10 +64,10 @@ class LabViewModel(
 
             LabContract.Intent.TrackManualScreen -> {
                 // A screen name the app chooses rather than one derived from a class. In this app
-                // `PantrixScreenNavTracking` covers every real destination, so this is for screens
+                // `TrackScreens` covers every real destination, so this is for screens
                 // that are not destinations — a bottom sheet, a wizard step, a paged carousel.
-                Pantrix.trackComposeScreenView("LabManualScreen")
-                report("trackComposeScreenView(\"LabManualScreen\")")
+                Pantrix.trackComposeScreen("LabManualScreen")
+                report("trackComposeScreen(\"LabManualScreen\")")
             }
 
             // ── HTTP ─────────────────────────────────────────────────────────
@@ -94,13 +86,12 @@ class LabViewModel(
             }
 
             LabContract.Intent.HttpManual -> {
-                val start = SystemClock.elapsedRealtime()
+                val start = System.currentTimeMillis()
                 Pantrix.trackHttp(
                     url = "https://rickandmortyapi.com/api/character/1",
-                    path = "/api/character/1",
                     method = "GET",
                     startTime = start,
-                    endTime = SystemClock.elapsedRealtime(),
+                    endTime = System.currentTimeMillis(),
                     statusCode = 200,
                     client = "lab-manual",
                 )
@@ -111,13 +102,12 @@ class LabViewModel(
                 // What a transport failure looks like: no status code at all, an exception instead.
                 // The instrumented rows above cannot show this without unplugging the network, and it
                 // is the shape a dashboard has to handle — `statusCode` null is not "0".
-                val start = SystemClock.elapsedRealtime()
+                val start = System.currentTimeMillis()
                 Pantrix.trackHttp(
                     url = "https://rickandmortyapi.example/api/character/1",
-                    path = "/api/character/1",
                     method = "GET",
                     startTime = start,
-                    endTime = SystemClock.elapsedRealtime(),
+                    endTime = System.currentTimeMillis(),
                     statusCode = null,
                     error = java.net.UnknownHostException("rickandmortyapi.example"),
                     client = "lab-manual",
@@ -128,7 +118,10 @@ class LabViewModel(
             // ── diagnostics ──────────────────────────────────────────────────
             LabContract.Intent.HandledException -> {
                 runCatching { error("Lab: a deliberately handled failure") }
-                    .onFailure { Pantrix.trackException(it, mapOf("screen" to "LabPage")) }
+                    .onFailure {
+                        // Sent under the event's `attributes`: string, number and boolean values.
+                        Pantrix.trackException(it, mapOf("screen" to "LabPage", "attempt" to 1, "recoverable" to true))
+                    }
                 report("trackException(…) — the app keeps running")
             }
 

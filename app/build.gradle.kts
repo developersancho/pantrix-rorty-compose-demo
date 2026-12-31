@@ -54,8 +54,8 @@ android {
         applicationId = "com.pantrix.demo.rorty.compose"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.2.0"
+        versionCode = 2
+        versionName = "1.2.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The emulator reaches the host's loopback at 10.0.2.2 (a real device needs the Mac's LAN IP).
         // Every variant points at the local TEST backend today; only the release arm changes when a
@@ -112,7 +112,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             resValue("string", "app_name", "RTCompose Dev")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_5vte6pp4azh8prryawqthztp10momyg1zf00\"")
+            buildConfigField("String", "PANTRIX_TOKEN", "\"px_pzrvazet2jp8ncer2k6gflphyfao7e1ugqeh\"")
         }
 
         create("qaTest") {
@@ -129,7 +129,17 @@ android {
             // variant the published AARs resolved to, so qaTest behaviour is unchanged.
             matchingFallbacks += "release"
             resValue("string", "app_name", "RTCompose Test")
+            // initWith(release) copies release's buildConfigFields too, production URL included.
+            buildConfigField("String", "PANTRIX_URL", "\"http://10.0.2.2:8099\"")
             buildConfigField("String", "PANTRIX_TOKEN", "\"px_aqclf33jr3z4aowboyljrhp0h1mc9n964a7e\"")
+        }
+    }
+
+    // Crash Lab's native library (src/main/cpp): a crash in the app's own .so, for native crash
+    // symbolication. The Pantrix plugin uploads its unstripped copy from merge<Variant>NativeLibs.
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
         }
     }
 

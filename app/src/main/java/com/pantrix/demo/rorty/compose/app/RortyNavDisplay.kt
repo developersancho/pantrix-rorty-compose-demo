@@ -25,7 +25,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.pantrix.compose.navigation3.PantrixScreenNavTracking
+import com.pantrix.compose.navigation3.TrackScreens
 import com.pantrix.compose.trackedClick
 import com.pantrix.demo.rorty.compose.ui.characters.CharactersScreen
 import com.pantrix.demo.rorty.compose.ui.crosslist.CharactersByIdsScreen
@@ -76,7 +76,7 @@ fun RortyNavDisplay() {
     // It is self-consistent rather than wrong — the screen name never changed, so nothing is
     // mis-attributed; a screen visited twice simply counts once. It only becomes a problem if a
     // destination can legitimately re-open itself, which is why nothing in this app does.
-    PantrixScreenNavTracking(backStack)
+    TrackScreens(backStack)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),

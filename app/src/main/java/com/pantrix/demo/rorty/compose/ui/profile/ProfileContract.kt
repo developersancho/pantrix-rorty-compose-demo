@@ -10,7 +10,7 @@ object ProfileContract {
     /**
      * Note what this state is and is not.
      *
-     * [cdId] is **read from the SDK** — `Pantrix.getCdId()` exists, so the screen can show what the
+     * [cdId] is **read from the SDK** — `Pantrix.getCustomDeviceId()` exists, so the screen can show what the
      * SDK actually holds. [userId] and [properties] are the app's own memory of what it set, because
      * there is no getter for either: identity goes one way into the SDK. Clearing the app's data
      * would empty this screen while the SDK still knows the user, which is exactly why the UI says so

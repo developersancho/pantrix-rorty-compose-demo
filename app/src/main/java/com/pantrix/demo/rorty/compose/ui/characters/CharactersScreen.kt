@@ -83,7 +83,7 @@ fun CharactersScreen(
             // path; measured.
             modifier = Modifier.trackClicks(
                 name = "character_row",
-                metadata = mapOf("id" to character.id),
+                attributes = mapOf("id" to character.id),
                 onLongClick = {
                     viewModel.onIntent(
                         CharactersContract.Intent.Selected(character, via = "long_press"),
@@ -109,7 +109,7 @@ private fun StatusChip(label: String, selected: Boolean, onClick: () -> Unit) {
         // reducer knows and the view does not.
         onClick = trackedClick(
             name = "characters_status_chip",
-            metadata = mapOf("label" to label),
+            attributes = mapOf("label" to label),
             onClick = onClick,
         ),
         label = { Text(label) },

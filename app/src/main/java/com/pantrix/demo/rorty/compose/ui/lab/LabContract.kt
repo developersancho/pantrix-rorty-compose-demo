@@ -7,15 +7,11 @@ import com.pantrix.demo.rorty.compose.core.mvi.MviState
 object LabContract {
 
     data class State(
-        /** What the SDK says about body capture right now — a remote-config-derived value. */
-        val httpBodyTracking: Boolean = false,
         val collecting: Boolean = true,
         val lastResult: String? = null,
     ) : MviState
 
     sealed interface Intent : MviIntent {
-        data object Appear : Intent
-
         // Events
         data object TrackCustomEvent : Intent
         data object TrackInteraction : Intent
