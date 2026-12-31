@@ -1,7 +1,7 @@
 # Pantrix Rorty — Compose demo
 
 A from-scratch **Jetpack Compose / Navigation 3 / MVI** sample app that integrates the published
-[Pantrix Android SDK](https://github.com/develappsancho/pantrix-sdk-android-package) (`1.0.0`) and
+[Pantrix Android SDK](https://github.com/develappsancho/pantrix-sdk-android-package) (`1.0.1`) and
 exercises every SDK surface, using the
 [Rick & Morty REST API](https://rickandmortyapi.com/documentation#rest) as its data source.
 
